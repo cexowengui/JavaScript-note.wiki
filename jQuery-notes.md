@@ -8,7 +8,7 @@
 使用innerHTML是无格式的文本。
 
 `<p>Hello world!</p>`
-文本节点 "Hello world!" 的父节点是 <p> 节点
+文本节点 "Hello world!" 的父节点是` <p> `节点
 
 #### dom事件流
 
@@ -24,7 +24,36 @@ jquery总是在冒泡阶段注册事件-最具体的元素会先获得相响应�
 ```
 
 
-扩大单击响应范围会出现事件冒泡，导致一个dom事件被响应两侧。解决方法，是事件对象----事件对象时鼠标指针下面最具体的dom元素。为function中传入一个参数event，表示dom事件对象。利用`event.target == this` 判断是不是
+#### 事件对象
+
+假设有一个html结构：
+```
+<div id='switcher'>
+    <button id='btn-large'>
+```
+我们给div注册一个点击收起div的toggleClass事件函数，给button注册一个点击放大字体的事件函数，由于事件冒泡，点击button实际也会触发toggleClass事件函数。为了避免这个情况，需要事件对象，----事件对象时鼠标指针下面最具体的dom元素，其target属性保存的是事件具体dom对象。
+
+为function中传入一个参数event，表示dom事件对象。利用`event.target == this` 判断是不是div被点击了：
+
+```
+
+$(document).ready(function() {
+  $('#switcher').click(function(event) {
+    if (event.target == this) {
+      $('#switcher button').toggleClass('hidden');
+    }
+  });
+});
+```
+
+更好的方法时阻止事件传播：单击button后的响应函数在完成任务后增加一个组织传播的命令，这样就不会冒泡了：
+
+```
+$('#switcher button').click(function(event) {
+    //response code
+    event.stopPropagation();//阻止事件传播
+  });
+```
 
 #### 事件委托
 
