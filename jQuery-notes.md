@@ -12,6 +12,8 @@
 
 #### dom事件流
 
+两种方式 capture vs bubbling。
+
 [dom-event-architecture](https://www.w3.org/TR/DOM-Level-3-Events/#dom-event-architecture)
 
 jquery总是在冒泡阶段注册事件-最具体的元素会先获得相响应事件的机会。冒泡会导致事件传播，出现各种问题。e.g. mouseover mouseout，在下面的一个html结构中给div绑定一个mouseout事件，那么当鼠标从div上面离开时，事件正确响应，如果从a上面离开，也会触发mouseout事件，这个事件会冒泡到div并被事件函数响应。这不是我们所希望的。jquery提供mouseenter mouseleave事件，代替这两个。
@@ -46,7 +48,7 @@ $(document).ready(function() {
 });
 ```
 
-更好的方法时阻止事件传播：单击button后的响应函数在完成任务后增加一个组织传播的命令，这样就不会冒泡了：
+更好的方法时阻止事件传播：单击button后的响应函数在完成任务后增加一个event.stopPropagation()阻止传播的命令，这样就不会冒泡了：
 
 ```
 $('#switcher button').click(function(event) {
@@ -56,4 +58,3 @@ $('#switcher button').click(function(event) {
 ```
 
 #### 事件委托
-
