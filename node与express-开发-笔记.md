@@ -1,3 +1,46 @@
+### 请求对象
+req是http.IncomingMessage函数构造的对象：  
+req.params:
+
+req.param(name):
+
+req.query: get请求对象的键值对
+
+req.body：post请求对象内容，假设表单的input的name=username,则req.body.username是表单输入内容。
+
+req.route:路由信息
+
+req.cookies/req.singnedCookies：一个对象，后面有讲解
+
+req.headers；这个是node添加的，express没有任何修改
+
+req.ip，req.path,req.host
+
+req.xhr 一个简便属性,如果请求由 Ajax 发起将会返回 true。
+
+req.protocol用于标识请求的协议(http 或 https)。
+
+req.secure 一个简便属性,如果连接是安全的,将返回 true。等同于 req.protocol==='https'。
+
+###响应对象
+```
+ res.status(code)  
+ res.set(name,value)    
+ res.cookie(name,vaue,[options]),res.clearCookie(name,[options])  
+ res.redirect([status],url)  
+ res.send(body),res.send(status,body)
+ res.json(json),res.json(status,json)
+ res.jsonp(json),req.jsonp(status,json)
+ res.type(type)//==res.set('Content-Type','type'),
+ res.sendFile(path,[option],[callback])
+ res.locals //是一个对象,包含用于渲染视图的默认上下文
+ res.render(view,[locals],callback)
+
+
+```
+
+
+
 ### 表单
 表单提交后的重定向使用303，这是http1.1定义的，用于替换302重定向。  
 表单提交最重要的input的name属性，id属性时给前端使用的。  
@@ -79,4 +122,16 @@ router.get('/', function (req, res) {
 })
 ```
 
+
+### 测试 grunt集成
+### MVC
+
+持久化模型  
+视图模型  
+控制器和路由器的区别  
+
+
+### 认证
+
+###
 
