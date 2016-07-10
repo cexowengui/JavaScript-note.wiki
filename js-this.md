@@ -18,7 +18,7 @@ retrieveX();
 
 ### 在函数中
 在函数中，this是根据调用时的上下文的，而不是由函数定义时决定的；
-
+```
 #####直接调用函数 func();那么this表示全局对象，'window' in browser，'undefined' in strict mode.
 
 #####通过对象调用函数，this表示该对象。
@@ -31,18 +31,18 @@ retrieveX();
 
 #####箭头函数中的this:
 
-
+```
 
 ###原型
 instanceof 运算符可以用来判断某个构造函数的prototype属性是否存在另外一个要检测对象的原型链上。
 
 A instanceof B，判断B的prototype属性是否在A的原型链上。
 
-obj.[[Prototype]]对象是原型对象，这个property不能直接访问，主流浏览器提供__proto__访问，不建议使用，es6提供Object.getPrototypeOf()和Object.setPrototypeOf()访问。
+`obj.[[Prototype]]`对象是原型对象，这个property不能直接访问，主流浏览器提供__proto__访问，不建议使用，es6提供Object.getPrototypeOf()和Object.setPrototypeOf()访问。
 
 
 
-__proto__属性是任何对象都有，通过这个访问原型对象[[Prototype]]。
+__proto__属性是任何对象都有，通过这个访问原型对象`[[Prototype]]`。
 构造函数对象还有一个prototype属性，注意，普通对象是没有的（undefined），只有函数才有。这个属性的所有内容都会继承给函数创建的对象。假设有个构造函数A,当使用new 调用构造函数时，创建的对象a,内部实际有：
 ```
 a.__proto__ =A.prototype;
