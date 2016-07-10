@@ -38,7 +38,7 @@ instanceof 运算符可以用来判断某个构造函数的prototype属性是否
 
 A instanceof B，判断B的prototype属性是否在A的原型链上。
 
-`obj.[[Prototype]]`对象是原型对象，这个property不能直接访问，主流浏览器提供__proto__访问，不建议使用，es6提供Object.getPrototypeOf()和Object.setPrototypeOf()访问。
+`obj.[[Prototype]]`对象是原型对象，这个property不能直接访问，主流浏览器提供__proto__访问该property（属性），不建议使用__proto__，es6提供Object.getPrototypeOf()和Object.setPrototypeOf()访问[[Prototype]]。
 
 
 
@@ -56,6 +56,8 @@ console.log(Object.__proto__ === Function.prototype)//true
 console.log(Object.__proto__)//[Function]
 console.log(Object.prototype)//{}
 ```
+>Prototype is a property belonging only to functions. Used in case the function happens to be used as a constructor. You assign properties to a constructor's prototype if you would like them to be inherited by its instances; rather than directly assigned, which saves memory. The __proto__ property is something all objects have including constructors. This is the property which is actually used by the JavaScript engine for inheritance. According to ECMA specifications it is suppose to be a hidden property, though most vendors allow it to be accessed and modified anyway.
+
 
 
 除非不得已，最好不要修改js自带类型的prototype属性，例如Object，Date这些构造函数的prototype。
