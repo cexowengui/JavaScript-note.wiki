@@ -56,7 +56,7 @@ console.log(Object.__proto__ === Function.prototype)//true
 console.log(Object.__proto__)//[Function]
 console.log(Object.prototype)//{}
 ```
->
+
 ```Prototype is a property belonging only to functions. Used in case the function happens to be used as a constructor. You assign properties to a constructor's prototype if you would like them to be inherited by its instances; rather than directly assigned, which saves memory. The __proto__ property is something all objects have including constructors. This is the property which is actually used by the JavaScript engine for inheritance. According to ECMA specifications it is suppose to be a hidden property, though most vendors allow it to be accessed and modified anyway.
 ```
 
